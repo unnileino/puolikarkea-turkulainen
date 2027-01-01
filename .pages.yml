@@ -26,12 +26,23 @@ content:
         label: Pääkuva
         description: Valitse kuva puhelimesta tai koneelta. Voit jättää tyhjäksi.
         type: image
+      - name: kuvateksti
+        label: Pääkuvan kuvateksti
+        description: Lyhyt teksti kuvan alle. Voit jättää tyhjäksi.
+        type: string
       - name: kuvat
         label: Lisää kuvia
-        description: Voit valita monta kuvaa kerralla. Ne näkyvät reseptin sivulla. Voit jättää tyhjäksi.
-        type: image
-        options:
-          multiple: { max: 12 }
+        description: Nämä näkyvät reseptin sivulla. Voit jättää tyhjäksi.
+        type: object
+        list: { max: 12 }
+        fields:
+          - name: kuva
+            label: Kuva
+            type: image
+          - name: teksti
+            label: Kuvateksti
+            description: Lyhyt teksti kuvan alle. Voit jättää tyhjäksi.
+            type: string
       - name: johdanto
         label: Lyhyt esittely
         description: Yksi tai kaksi lausetta.
