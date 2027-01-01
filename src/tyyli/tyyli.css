@@ -60,12 +60,14 @@ input[type=search]{font:inherit;color:inherit;width:100%;height:52px;padding:0 2
 .ohje ol{list-style:none;counter-reset:v;padding:0;margin:16px 0 0}.ohje li:not(.vali){counter-increment:v;display:grid;grid-template-columns:28px minmax(0,1fr);padding:5px 0;font-weight:600}.ohje li:not(.vali)::before{content:counter(v) "."}
 .laatikko .vali{font-weight:700;color:var(--vihrea);padding:14px 0 2px}
 .sivu{max-width:760px;margin:auto;padding:72px 20px 110px}.sivu .tarina{margin-top:30px;font-size:18px}
+.sivu.kuvallinen{max-width:1080px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}.kuvallinen .r-kuva{margin:0}.kuvallinen header{text-align:left}.kuvallinen h1{margin-top:0;line-height:1.2}.kuvallinen .tarina{margin-top:20px}
 
 .ala{background:#212121;color:#aaa;text-align:center;padding:30px var(--reuna) 34px}.ala nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;border-bottom:1px solid #383838;padding-bottom:22px;margin-bottom:26px}
 .ala nav a{color:#fff;font:700 14px/1 Raleway,sans-serif;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}.ala p{font-style:italic;font-size:18px}
 .ylos{display:inline-block;color:#aaa;font-weight:700;font-size:14px;text-transform:uppercase;margin-top:18px;padding:8px}.ylos::before{content:"";display:block;width:10px;height:10px;border:solid currentColor;border-width:1px 0 0 1px;transform:rotate(45deg);margin:0 auto 2px}.ala a:focus-visible{outline-color:#fff}
 
 @media(max-width:960px){.runko{grid-template-columns:minmax(0,1fr);gap:80px;padding-top:48px}}
+@media(max-width:760px){.sivu.kuvallinen{grid-template-columns:minmax(0,1fr)}.kuvallinen .r-kuva{max-width:320px}}
 @media(max-width:560px){.yla{padding-top:40px}.logo,.logo:hover{font-size:14.500vw}.lause{margin-top:34px;gap:12px}.lause::before,.lause::after{flex-basis:24px}.lista{grid-template-columns:minmax(0,1fr)}.valikko>div{gap:24px}.laatikko section{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.yla,.ala,.valikko,.palsta,.r-kuva,.kuvat,.tarina,.tulosta{display:none!important}.runko{display:block;padding:0}}
