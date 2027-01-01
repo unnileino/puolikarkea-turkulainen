@@ -1,5 +1,6 @@
 ---
 title: Torstain hernekeitto
+kuva: /kuvat/adobestock-1243789976.jpeg
 johdanto: Herneet likoavat yön yli. Loppu hoituu itsestään.
 luokka: Keitot
 annokset: 6 annosta
@@ -19,5 +20,4 @@ ohje: |-
   Lisää potka ja pilkottu sipuli. Keitä hiljalleen noin 2 tuntia.
   Nosta potka pois. Paloittele liha takaisin keittoon.
   Mausta meiramilla ja suolalla.
-malli: true
 ---
