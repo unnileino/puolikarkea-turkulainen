@@ -1,4 +1,4 @@
 ---
 layout: pohja.njk
 ---
-{% from "kuva.njk" import kuva as kuvaaja %}<article class="resepti sivu"><header><h1>{{ title }}</h1></header>{% if kuva | onkoKuva %}<div class="r-kuva">{{ kuvaaja({ kuva: kuva, title: title }, "(min-width: 800px) 760px, 100vw") }}</div>{% endif %}<div class="tarina">{{ content | safe }}</div></article>
+{% from "kuva.njk" import kuva as kuvaaja %}{% set onKuva = kuva | onkoKuva %}<article class="resepti sivu{% if onKuva %} kuvallinen{% endif %}">{% if onKuva %}<div class="r-kuva">{{ kuvaaja({ kuva: kuva, title: title }, "(min-width: 760px) 380px, 100vw") }}</div>{% endif %}<div class="teksti"><header><h1>{{ title }}</h1></header><div class="tarina">{{ content | safe }}</div></div></article>
