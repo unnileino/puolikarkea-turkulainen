@@ -1,0 +1,101 @@
+# The form that Dad sees in Pages CMS.
+media:
+  input: src/kuvat
+  output: /kuvat
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: reseptit
+    label: Reseptit
+    type: collection
+    path: src/reseptit
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    create:
+      label: Uusi resepti
+    view:
+      primary: title
+      fields: [title, luokka]
+    fields:
+      - name: title
+        label: Reseptin nimi
+        type: string
+        required: true
+      - name: kuva
+        label: Kuva
+        description: Valitse kuva puhelimesta tai koneelta. Voit jättää tyhjäksi.
+        type: image
+      - name: johdanto
+        label: Lyhyt esittely
+        description: Yksi tai kaksi lausetta.
+        type: text
+      - name: luokka
+        label: Luokka
+        type: select
+        options:
+          values: [Arkiruoka, Kala, Keitot, Leivonta, Jälkiruoka, Lisukkeet, Juhlat]
+      - name: annokset
+        label: Kuinka monelle?
+        description: Esimerkiksi 4 annosta
+        type: string
+      - name: aika
+        label: Kuinka kauan kestää?
+        description: Esimerkiksi 45 min
+        type: string
+      - name: ainesosat
+        label: Ainesosat
+        description: Yksi ainesosa riville. Esimerkiksi 2 dl maitoa
+        type: text
+        required: true
+      - name: ohje
+        label: Valmistus
+        description: Yksi vaihe riville. Numerot tulevat itsestään.
+        type: text
+        required: true
+      - name: body
+        label: Tarina tai vinkki
+        description: Vapaa teksti. Voit jättää tyhjäksi.
+        type: rich-text
+
+  - name: minusta
+    label: Minusta
+    type: file
+    path: src/minusta.md
+    fields:
+      - name: title
+        label: Otsikko
+        type: string
+      - name: kuva
+        label: Kuva
+        type: image
+      - name: body
+        label: Teksti
+        type: rich-text
+
+  - name: etusivu
+    label: Etusivun tekstit
+    type: file
+    path: src/_data/sivusto.json
+    fields:
+      - name: nimi
+        label: Sivuston nimi
+        type: string
+        required: true
+      - name: lause
+        label: Lause nimen alla
+        type: string
+      - name: esittely
+        label: Esittely etusivulla
+        type: text
+      - name: motto
+        label: Motto
+        type: string
+      - name: kirjoittaja
+        label: Kirjoittajan nimi
+        description: Näkyy reseptin päiväyksen vieressä. Voit jättää tyhjäksi.
+        type: string
+      - name: kuva
+        label: Kirjoittajan kuva
+        description: Näkyy pyöreänä etusivulla.
+        type: image
