@@ -1,0 +1,17 @@
+{
+  "name": "puolikarkea-turkulainen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@11ty/eleventy-img": "7.1.1",
+    "@fontsource-variable/josefin-sans": "6.0.2",
+    "@fontsource-variable/source-serif-4": "6.0.3",
+    "@fontsource/caveat-brush": "6.0.1",
+    "@fontsource/raleway": "6.0.2"
+  }
+}
