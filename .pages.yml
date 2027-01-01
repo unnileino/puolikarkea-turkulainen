@@ -23,9 +23,15 @@ content:
         type: string
         required: true
       - name: kuva
-        label: Kuva
+        label: Pääkuva
         description: Valitse kuva puhelimesta tai koneelta. Voit jättää tyhjäksi.
         type: image
+      - name: kuvat
+        label: Lisää kuvia
+        description: Voit valita monta kuvaa kerralla. Ne näkyvät reseptin sivulla. Voit jättää tyhjäksi.
+        type: image
+        options:
+          multiple: { max: 12 }
       - name: johdanto
         label: Lyhyt esittely
         description: Yksi tai kaksi lausetta.
