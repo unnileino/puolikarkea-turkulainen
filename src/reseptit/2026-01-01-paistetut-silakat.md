@@ -1,5 +1,6 @@
 ---
 title: Paistetut silakat
+kuva: /kuvat/adobestock-463114424.jpeg
 johdanto: Rapea ruiskuori ja paljon tilliä. Perunamuusi kuuluu kylkeen.
 luokka: Kala
 annokset: 4 annosta
@@ -16,5 +17,4 @@ ohje: |-
   Ripottele tilliä ja suolaa puolikkaille. Paina toinen filee päälle.
   Sekoita ruisjauhot ja valkopippuri. Pyörittele kalat jauhoissa.
   Paista voissa kullanruskeiksi, noin 3 minuuttia puoleltaan.
-malli: true
 ---
