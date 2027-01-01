@@ -1,0 +1,6 @@
+---
+layout: pohja.njk
+---
+{% from "kuva.njk" import kuva as kuvaaja %}{% from "meta.njk" import meta %}<div class="runko"><section id="reseptit" aria-label="Reseptit">
+<ul class="lista">{% for r in collections.reseptit %}<li data-l="{{ r.data.luokka }}" data-h="{{ r.data.title }} {{ r.data.luokka }} {{ r.data.ainesosat }}"><a href="{{ r.url }}">{{ kuvaaja(r.data, "(min-width: 900px) 400px, 100vw") }}<p class="luokka">{{ r.data.luokka }}</p><h2>{{ r.data.title }}</h2></a>{{ meta(r.date | pvm, sivusto.kirjoittaja) }}<p class="ote">{{ r.data.johdanto }}{% if r.data.malli %} <em>(Malliresepti)</em>{% endif %}</p></li>{% endfor %}</ul><p class="tyhja" hidden>Ei osumia. Kokeile toista sanaa tai valitse Kaikki.</p></section>
+{% include "palsta.njk" %}</div>
