@@ -34,7 +34,9 @@ export default function (cfg) {
   cfg.addFilter("luokat", (list) => [...new Set(list.map((r) => r.data.luokka).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fi")));
   const onkoKuva = (k) => typeof k === "string" && k.startsWith("/kuvat/") && fs.existsSync("src" + k);
   cfg.addFilter("onkoKuva", onkoKuva);
-  cfg.addFilter("kuvalista", (k) => [k ?? []].flat().filter(onkoKuva));
+  // Extra photos: each is a photo with an optional caption. A plain path also works.
+  cfg.addFilter("kuvalista", (k) => [k ?? []].flat()
+    .map((x) => (typeof x === "string" ? { kuva: x } : x ?? {})).filter((x) => onkoKuva(x.kuva)));
 
 
   return { dir: { input: "src", output: "_site" }, markdownTemplateEngine: false, htmlTemplateEngine: "njk", pathPrefix: process.env.PATH_PREFIX || "/" };
