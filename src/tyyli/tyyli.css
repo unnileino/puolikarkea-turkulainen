@@ -47,6 +47,8 @@ input[type=search]{font:inherit;color:inherit;width:100%;height:52px;padding:0 2
 .resepti header{text-align:center}.resepti h1{font-size:clamp(25px,3vw,32px);text-transform:uppercase;margin:4px 0 8px;overflow-wrap:break-word;hyphens:auto}
 .r-kuva{margin:32px 0}.r-kuva img{width:100%;height:auto}.r-kuva svg{width:100%;height:auto;aspect-ratio:3/2;padding:5%}
 .tarina>*{margin:0}.tarina>*+*{margin-top:1.200em}.tarina h2{font-size:25px}.tarina img{height:auto}
+.kuvat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}.kuvat img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.kuvat>:last-child:nth-child(odd){grid-column:1/-1}.kuvat>img:last-child:nth-child(odd),.kuvat>:last-child:nth-child(odd) img{aspect-ratio:3/2}
 .laatikko{border:1px solid var(--viiva);margin-top:44px}.laatikko section{padding:30px 34px}.laatikko section+section{border-top:1px solid var(--viiva)}
 .laatikko h2{font-size:24px}.laatikko h3{font-size:18px;text-transform:uppercase;color:var(--harmaa)}
 .tiedot{display:flex;flex-wrap:wrap;gap:0 28px;color:var(--harmaa);margin-top:6px}
@@ -65,4 +67,4 @@ input[type=search]{font:inherit;color:inherit;width:100%;height:52px;padding:0 2
 @media(max-width:960px){.runko{grid-template-columns:minmax(0,1fr);gap:80px;padding-top:48px}}
 @media(max-width:560px){.yla{padding-top:40px}.logo,.logo:hover{font-size:14.500vw}.lause{margin-top:34px;gap:12px}.lause::before,.lause::after{flex-basis:24px}.lista{grid-template-columns:minmax(0,1fr)}.valikko>div{gap:24px}.laatikko section{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.yla,.ala,.valikko,.palsta,.r-kuva,.tarina,.tulosta{display:none!important}.runko{display:block;padding:0}}
+@media print{.yla,.ala,.valikko,.palsta,.r-kuva,.kuvat,.tarina,.tulosta{display:none!important}.runko{display:block;padding:0}}
