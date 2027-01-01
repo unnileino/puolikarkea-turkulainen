@@ -34,6 +34,8 @@ export default function (cfg) {
   cfg.addFilter("luokat", (list) => [...new Set(list.map((r) => r.data.luokka).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fi")));
   const onkoKuva = (k) => typeof k === "string" && k.startsWith("/kuvat/") && fs.existsSync("src" + k);
   cfg.addFilter("onkoKuva", onkoKuva);
+  // The round photo on the front page. If it is not set there, the photo from "Minusta" is used.
+  cfg.addFilter("profiilikuva", (kuva, sivut) => [kuva, sivut.find((s) => s.url === "/minusta/")?.data.kuva].find(onkoKuva));
   // Extra photos: each is a photo with an optional caption. A plain path also works.
   cfg.addFilter("kuvalista", (k) => [k ?? []].flat()
     .map((x) => (typeof x === "string" ? { kuva: x } : x ?? {})).filter((x) => onkoKuva(x.kuva)));
