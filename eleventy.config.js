@@ -32,7 +32,9 @@ export default function (cfg) {
   cfg.addFilter("vaiheet", (t) => rows(t).map((r) => r.endsWith(":") ? { otsikko: r.slice(0, -1) } : { teksti: r }));
   cfg.addFilter("pvm", (d) => new Intl.DateTimeFormat("fi-FI", { timeZone: "UTC" }).format(d));
   cfg.addFilter("luokat", (list) => [...new Set(list.map((r) => r.data.luokka).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fi")));
-  cfg.addFilter("onkoKuva", (k) => typeof k === "string" && k.startsWith("/kuvat/") && fs.existsSync("src" + k));
+  const onkoKuva = (k) => typeof k === "string" && k.startsWith("/kuvat/") && fs.existsSync("src" + k);
+  cfg.addFilter("onkoKuva", onkoKuva);
+  cfg.addFilter("kuvalista", (k) => [k ?? []].flat().filter(onkoKuva));
 
 
   return { dir: { input: "src", output: "_site" }, markdownTemplateEngine: false, htmlTemplateEngine: "njk", pathPrefix: process.env.PATH_PREFIX || "/" };
