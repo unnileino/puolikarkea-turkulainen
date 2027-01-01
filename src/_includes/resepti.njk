@@ -3,9 +3,9 @@ layout: pohja.njk
 ---
 {% from "kuva.njk" import kuva as kuvaaja %}{% from "meta.njk" import meta %}<div class="runko"><article class="resepti">
 <header>{% if luokka %}<p class="luokka">{{ luokka }}</p>{% endif %}<h1>{{ title }}</h1>{{ meta(page.date | pvm, sivusto.kirjoittaja) }}</header>
-<div class="r-kuva">{{ kuvaaja({ kuva: kuva, title: title, luokka: luokka }, "(min-width: 1000px) 780px, 100vw") }}</div>
+<div class="r-kuva">{{ kuvaaja({ kuva: kuva, title: title, luokka: luokka }, "(min-width: 1000px) 780px, 100vw") }}{% if kuvateksti and (kuva | onkoKuva) %}<p class="kuvateksti">{{ kuvateksti }}</p>{% endif %}</div>
 <div class="tarina">{% if johdanto %}<p>{{ johdanto }}</p>{% endif %}{{ content | safe }}{% if malli %}<p><em>Malliresepti. Korvataan isän omalla reseptillä.</em></p>{% endif %}{% if ohjePuuttuu %}<p><em>Valmistusohje puuttuu vielä. Alla on paikkateksti.</em></p>{% endif %}</div>
-{% set lisakuvat = kuvat | kuvalista %}{% if lisakuvat.length %}<div class="kuvat">{% for k in lisakuvat %}<img src="{{ k }}" alt="{{ title }}, kuva {{ loop.index + 1 }}" sizes="(min-width: 1000px) 390px, 100vw">{% endfor %}</div>{% endif %}
+{% set lisakuvat = kuvat | kuvalista %}{% if lisakuvat.length %}<div class="kuvat">{% for k in lisakuvat %}<figure><img src="{{ k.kuva }}" alt="{{ k.teksti or (title ~ ', kuva ' ~ (loop.index + 1)) }}" sizes="(min-width: 1000px) 390px, 100vw">{% if k.teksti %}<figcaption>{{ k.teksti }}</figcaption>{% endif %}</figure>{% endfor %}</div>{% endif %}
 <div class="laatikko"><section><h2>{{ title }}</h2>{% if annokset or aika %}<p class="tiedot">{% if annokset %}<span>Määrä: {{ annokset }}</span>{% endif %}{% if aika %}<span>Aika: {{ aika }}</span>{% endif %}</p>{% endif %}<button type="button" class="tulosta" hidden>Tulosta</button></section>
 <section class="aineet"><h3>Ainekset</h3><ul>{% for a in ainesosat | rivit %}{% if a.otsikko %}<li class="vali">{{ a.otsikko }}</li>{% else %}<li><label><input type="checkbox"><span>{{ a.maara }} {{ a.teksti }}</span></label></li>{% endif %}{% endfor %}</ul></section>
 <section class="ohje"><h3>Tee näin</h3><ol>{% for v in ohje | vaiheet %}{% if v.otsikko %}<li class="vali">{{ v.otsikko }}</li>{% else %}<li>{{ v.teksti }}</li>{% endif %}{% endfor %}</ol></section></div>
