@@ -1,5 +1,6 @@
 ---
 title: Minusta
+kuva: /kuvat/adobestock-412572270.jpeg
 ---
 Välillä syntyy jotakin aivan uutta, välillä palataan tuttuun ja turvalliseen – molemmat ovat yhtä tärkeitä.
 
