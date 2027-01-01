@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ sivusto.nimi }}</title>
+<meta name="description" content="{{ johdanto or sivusto.lause }}">
+<link rel="icon" href="/tyyli/ikoni.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tyyli/tyyli.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="karkea" x="-2%" y="-5%" width="104%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<a class="ohita" href="#sisalto">Siirry sisältöön</a>
+<nav class="valikko" aria-label="Päävalikko"><div><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Etusivu</a>
+<div class="alas"><button type="button" aria-expanded="false" aria-controls="luokkavalikko">Reseptit<svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><ul id="luokkavalikko"><li><a href="/#reseptit">Kaikki reseptit</a></li>{% for l in collections.reseptit | luokat %}<li><a href="/#luokka-{{ l | slugify }}">{{ l }}</a></li>{% endfor %}</ul></div>
+<a href="/minusta/"{% if page.url == "/minusta/" %} aria-current="page"{% endif %}>Minusta</a>
+<a class="etsi" href="/#haku" aria-label="Hae reseptiä"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16 16l6 6"/></svg></a></div></nav>
+<header class="yla"><a class="logo" href="/"><svg viewBox="0 0 240 150" aria-hidden="true"><g fill="#12409b"><path d="M46 62q74 10 150-2-1 44-14 68-5 11-20 12-42 5-82 0-15-2-20-13-13-25-14-65z"/><path d="M42 50q78-17 157-1 4 5-1 8-77 12-155 1-5-4-1-8z"/><path d="M110 36q-3-15 11-15 14 1 11 15-11 3-22 0z"/></g><path d="M46 78q-27-7-26 9 2 15 32 13M195 76q27-6 26 10-3 14-31 13" fill="none" stroke="#12409b" stroke-width="9" stroke-linecap="round"/><g fill="#fff"><ellipse cx="74" cy="82" rx="5" ry="2"/><ellipse cx="84" cy="96" rx="2.500" ry="2"/><ellipse cx="150" cy="122" rx="6" ry="2"/><circle cx="166" cy="112" r="2"/><circle cx="72" cy="108" r="1.800"/><ellipse cx="128" cy="130" rx="3" ry="1.500"/><circle cx="172" cy="90" r="1.600"/></g></svg><span>{{ sivusto.nimi }}</span></a><p class="lause"><span>{{ sivusto.lause }}</span></p></header>
+<main id="sisalto">{{ content | safe }}</main>
+<footer class="ala"><div><nav aria-label="Alavalikko"><a href="/">Etusivu</a><a href="/#reseptit">Reseptit</a><a href="/minusta/">Minusta</a></nav><p>{{ sivusto.motto or sivusto.nimi }}</p><a class="ylos" href="#">Takaisin ylös</a></div></footer>
+<script src="/tyyli/sivu.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+---
+layout: pohja.njk
+---
+{% from "kuva.njk" import kuva as kuvaaja %}<article class="resepti sivu"><header><h1>{{ title }}</h1></header>{% if kuva | onkoKuva %}<div class="r-kuva">{{ kuvaaja({ kuva: kuva, title: title }, "(min-width: 800px) 760px, 100vw") }}</div>{% endif %}<div class="tarina">{{ content | safe }}</div></article>
